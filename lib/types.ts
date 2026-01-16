@@ -1,22 +1,25 @@
+// Common types used by components (matches localStorage format for backward compatibility)
 export interface Habit {
   id: string
   name: string
-  description?: string
+  description?: string | null
   color: string
-  category?: string
-  frequency: "daily" | "weekly" | "monthly"
-  targetDays?: number[] // For weekly habits: [0,1,2,3,4,5,6] where 0=Sunday
-  createdAt: Date
+  category?: string | null
+  frequency: string
+  targetDays?: number[]
   isActive: boolean
+  createdAt: Date
+  updatedAt?: Date
 }
 
 export interface HabitEntry {
   id: string
   habitId: string
-  date: string // YYYY-MM-DD format
+  date: string
   completed: boolean
-  notes?: string
-  completedAt?: Date
+  notes?: string | null
+  completedAt?: Date | null
+  createdAt?: Date
 }
 
 export interface HabitStats {
