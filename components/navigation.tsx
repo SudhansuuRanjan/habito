@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation"
 import React, { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Calendar, Home, BarChart3, Settings, Menu, X } from "lucide-react"
+import { Calendar, Home, BarChart3, Settings, Menu, X, LogOut, User } from "lucide-react"
+import { useAuth } from "@/lib/auth-context"
 
 // Dark mode toggle icon
 import { Moon, Sun } from "lucide-react"
@@ -29,6 +30,7 @@ function setTheme(theme: "light" | "dark") {
 export function Navigation() {
   const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
+  const { user, logout } = useAuth()
 
   // Dark mode state
   const [theme, setThemeState] = useState<string>(typeof window !== "undefined" ? getTheme() : "light");
@@ -65,7 +67,7 @@ export function Navigation() {
               Habitto
             </Link>
             <div className="hidden md:flex items-center gap-5">
-                {navItems.map((item) => {
+              {user && navItems.map((item) => {
                 const Icon = item.icon
                 const isActive = pathname === item.href
                 return (
@@ -83,17 +85,29 @@ export function Navigation() {
                   </Button>
                 )
               })}
-              {/* Dark mode toggle for desktop */}
             </div>
-            <Button
+            <div className="flex items-center gap-2">
+              <Button
                 variant="ghost"
                 size="sm"
-                className="ml-2 cursor-pointer border"
+                className="cursor-pointer border"
                 aria-label="Toggle dark mode"
                 onClick={toggleTheme}
               >
                 {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
               </Button>
+              {user && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={logout}
+                  className="cursor-pointer border"
+                  aria-label="Logout"
+                >
+                  <LogOut className="size-4" />
+                </Button>
+              )}
+            </div>
           </div>
 
           <div className="md:hidden">
@@ -111,7 +125,7 @@ export function Navigation() {
                   </Button>
                 </div>
                 <div className="space-y-2">
-                  {navItems.map((item) => {
+                  {user && navItems.map((item) => {
                     const Icon = item.icon
                     const isActive = pathname === item.href
                     return (
@@ -139,6 +153,16 @@ export function Navigation() {
                     {theme === "dark" ? <Sun className="size-5" /> : <Moon className="size-5" />}
                     <span className="ml-2">{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
                   </Button>
+                  {user && (
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start"
+                      onClick={() => { logout(); setIsOpen(false); }}
+                    >
+                      <LogOut className="size-5" />
+                      <span className="ml-2">Logout</span>
+                    </Button>
+                  )}
                 </div>
               </SheetContent>
             </Sheet>

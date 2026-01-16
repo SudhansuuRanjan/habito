@@ -1,3 +1,5 @@
+import type { Habit, HabitEntry } from "./types"
+
 // localStorage keys
 const HABITS_KEY = "habits"
 const ENTRIES_KEY = "habit-entries"

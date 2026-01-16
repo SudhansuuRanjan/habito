@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import "./globals.css"
 import { Navigation } from "@/components/navigation"
+import { AuthProvider } from "@/lib/auth-context"
 
 export const metadata: Metadata = {
   title: "Habitto",
@@ -46,11 +47,13 @@ export default function RootLayout({
       <head>
       </head>
       <body>
-        <Navigation />
-        <main>{children}</main>
-        <footer className="text-center text-sm text-muted-foreground py-4">
-          Built with ❤️ by Sudhanshu Ranjan.
-        </footer>
+        <AuthProvider>
+          <Navigation />
+          <main>{children}</main>
+          <footer className="text-center text-sm text-muted-foreground py-4">
+            Built with ❤️ by Sudhanshu Ranjan.
+          </footer>
+        </AuthProvider>
       </body>
     </html>
   )
